@@ -1,0 +1,624 @@
+*{box-sizing:border-box}
+:root{
+  --pink:#f4cbd7;
+  --hot:#c9365a;
+  --wine:#7b1933;
+  --cream:#fff9ed;
+  --purple:#9278aa;
+  --ink:#573c53;
+  --muted:#927f91;
+}
+html,body{margin:0;min-height:100%;font-family:'DM Sans',sans-serif;color:var(--ink)}
+body{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 20% 15%,#39475d,#172233 68%);background-attachment:fixed}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.site-shell{width:min(1050px,100%);min-height:min(760px,94vh);background:#fff;border-radius:18px;overflow:hidden;position:relative;box-shadow:0 25px 90px #050b1680;display:flex;flex-direction:column}
+.browser-bar{height:48px;flex:0 0 48px;background:#25283a;color:#fff;display:flex;align-items:center;justify-content:center;position:relative;font-size:12px;letter-spacing:.5px}
+.browser-dots{position:absolute;left:16px;display:flex;gap:6px}
+.browser-dots i{width:8px;height:8px;border-radius:50%;background:#f28c99}
+.browser-dots i:nth-child(2){background:#f4c96b}
+.browser-dots i:nth-child(3){background:#8bc8a9}
+.sound-toggle{position:absolute;right:13px;background:#ffffff18;border:1px solid #ffffff30;color:#fff;border-radius:20px;padding:5px 10px;font-size:11px}
+.progress-track{height:3px;background:#f5e8ec}
+.progress-track span{display:block;width:11.1%;height:100%;background:#d64b6c;transition:width .5s}
+.screen{display:none;flex:1;min-height:690px;position:relative;overflow:hidden;animation:enter .5s ease both}
+.screen.active{display:flex}
+@keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.button{border:0;border-radius:28px;padding:13px 24px;font-weight:700;font-size:12px;letter-spacing:.7px;transition:transform .2s,box-shadow .2s}
+.button:hover{transform:translateY(-3px)}
+.button:active{transform:translateY(1px)}
+.button-pink{background:var(--hot);color:white;box-shadow:0 5px 0 #94233f}
+.button-gold{background:#e9c779;color:#522b2c;box-shadow:0 5px 0 #9d6d39}
+.button-soft{background:#f1e6ef;color:#795d78;box-shadow:0 5px 0 #d8c7d7}
+.button-lavender{background:#eee0f6;color:#624c78;box-shadow:0 5px 0 #bda5cd}
+.eyebrow{font-size:10px;font-weight:700;letter-spacing:2.4px;color:#bd5470}
+.muted{color:var(--muted);font-size:13px}
+.handwritten{font:22px 'Patrick Hand',cursive;color:#a43d61}
+.signature{font:20px 'Patrick Hand',cursive;color:#bd5470;margin:20px 0}
+.toast{display:none;position:absolute;z-index:30;top:60px;left:50%;transform:translateX(-50%);background:#49334b;color:white;padding:10px 18px;border-radius:25px;font-size:12px;box-shadow:0 5px 18px #0003;text-align:center;max-width:90%}
+
+/* 1: Theatre */
+.theatre{background:radial-gradient(ellipse at center,#49212f 0,#210f20 68%);color:#fff2d0;align-items:center;justify-content:center;text-align:center}
+.curtain{position:absolute;top:0;bottom:0;width:20%;z-index:1;background:repeating-linear-gradient(90deg,#5a071d 0 12px,#8d1231 17px 30px,#4c071a 36px 44px);box-shadow:inset -12px 0 18px #22000d88,inset 12px 0 18px #df4d6250}
+.curtain-left{left:0;border-radius:0 0 45% 0}
+.curtain-right{right:0;transform:scaleX(-1);border-radius:0 0 45% 0}
+.stage-content{position:relative;z-index:2;max-width:550px;padding:25px}
+.gold-clock{width:115px;height:115px;border:7px solid #d9b35d;border-radius:50%;background:radial-gradient(circle,#313047,#141524);margin:0 auto 25px;display:grid;place-items:center;box-shadow:0 0 0 6px #632b3a,0 10px 28px #0008;position:relative;color:#f4d58a;font-family:'Playfair Display'}
+.clock-face{font-size:25px;text-align:center;line-height:1.05}
+.clock-face small{font:9px 'DM Sans';letter-spacing:3px}
+.clock-hand{position:absolute;width:3px;height:34px;background:#f4d58a;top:23px;left:53px;transform-origin:bottom;transform:rotate(35deg)}
+.gold{color:#e9c779}
+.theatre h1{font:700 clamp(34px,5vw,55px) 'Playfair Display';line-height:1.12;margin:10px}
+.theatre h1 em{color:#f1c76f}
+.subline{font-size:13px;color:#e6cbd1;margin:18px 0 26px}
+.stage-sparkle{position:absolute;color:#eacb7d;font-size:28px}
+.sparkle-one{left:25%;top:18%}
+.sparkle-two{right:25%;bottom:20%}
+
+/* 2: Password */
+.password-screen{background:linear-gradient(90deg,#fff8eb 0 50%,#9076a8 50%);align-items:center;justify-content:center;padding:35px;gap:45px}
+.password-art,.password-panel{width:42%;text-align:center}
+.password-art{position:relative}
+.stripe-bow{font-size:45px;margin-bottom:10px}
+.character-frame{width:min(275px,100%);aspect-ratio:1;background:#f8dce4;border:9px solid #d8b7e4;border-radius:22px;margin:auto;display:grid;place-items:center;overflow:hidden;box-shadow:0 10px 25px #6b456a28}
+.shinchan-img{width:100%;height:100%;object-fit:contain}
+.reenter-button{margin-top:14px}
+.character-fallback{display:flex;flex-direction:column;align-items:center;gap:8px;color:#81556e}
+.character-fallback span{font-size:100px}
+.character-fallback b{font-size:12px;letter-spacing:3px}
+.character-fallback small{font:17px 'Patrick Hand'}
+.password-art .handwritten{margin:17px}
+.tiny-heart{position:absolute;right:8%;top:18%;font-size:30px;color:#d64b6c}
+.password-panel{color:#fff}
+.password-panel .eyebrow{color:#f8d9e7}
+.password-panel h2{font:700 31px 'Playfair Display';line-height:1.15;margin:12px}
+.password-panel .muted{color:#f1e8f4}
+.pin-dots{display:flex;justify-content:center;gap:12px;margin:18px}
+.pin-dots i{width:12px;height:12px;border-radius:50%;border:1px solid #fff;background:transparent}
+.pin-dots i.filled{background:#fff}
+.keypad{display:grid;grid-template-columns:repeat(3,52px);gap:9px;justify-content:center;margin:16px auto}
+.keypad button{width:52px;height:46px;border:0;border-radius:14px;background:#fff;color:#765e85;font-weight:700;box-shadow:0 3px 0 #d8c9df}
+.keypad button:active{transform:translateY(2px);box-shadow:none}
+.keypad .key-action{background:#e9dced}
+.unlock-button{margin-top:7px}
+.hint{font-size:10px;color:#f1e8f4}
+
+/* 3, 4, 5: Paper Background & Cards */
+.paper-background{background:repeating-linear-gradient(90deg,#fff9f5 0 13px,#ffe9ed 13px 17px);align-items:center;justify-content:center;padding:32px 20px}
+.letter-card,.question-card{position:relative;width:min(650px,100%);background:#fffdfb;border:1px solid #f3c1ce;border-radius:22px;text-align:center;padding:42px 32px;box-shadow:0 12px 35px #ad63741b}
+.letter-card h2,.question-card h2{font:700 clamp(26px,4vw,38px) 'Playfair Display';color:#b32e50;margin:10px 0}
+.letter-card .body-copy{font-size:14px;line-height:1.8;max-width:490px;margin:12px auto}
+.stamp{position:absolute;right:22px;top:18px;border:2px dashed #e3a2b5;border-radius:50%;width:62px;height:62px;display:grid;place-content:center;color:#bd5470;font-size:10px;font-weight:700;transform:rotate(12deg)}
+.letter-card .button{margin-top:8px}
+.confetti{position:absolute;inset:0;pointer-events:none;opacity:.4;background-image:radial-gradient(#e75d82 2px,transparent 3px),radial-gradient(#edc35b 2px,transparent 3px),radial-gradient(#80c5b1 2px,transparent 3px);background-size:70px 80px,95px 90px,110px 75px;background-position:0 0,25px 20px,50px 15px}
+.choice-row{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:22px}
+.choice-row .button{min-width:118px}
+
+/* Blended square images for Screens 4 & 5 */
+.blended-card{background:linear-gradient(180deg,#fffdfb 0%,#f7eefb 55%,#fffdfb 100%)}
+.excited-card{background:linear-gradient(180deg,#fffdfb 0%,#e9daf5 52%,#fffdfb 100%)}
+.blended-img-wrap{
+  width:min(285px,76vw);
+  aspect-ratio:1;
+  margin:18px auto 8px;
+  position:relative;
+  display:grid;
+  place-items:center;
+  border-radius:28px;
+}
+.blended-img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  border-radius:28px;
+  -webkit-mask-image:radial-gradient(ellipse 76% 76% at 50% 50%, #000 66%, transparent 100%);
+  mask-image:radial-gradient(ellipse 76% 76% at 50% 50%, #000 66%, transparent 100%);
+}
+.excited-blend-wrap .blended-img{
+  -webkit-mask-image:radial-gradient(ellipse 74% 74% at 50% 50%, #000 62%, transparent 100%);
+  mask-image:radial-gradient(ellipse 74% 74% at 50% 50%, #000 62%, transparent 100%);
+}
+.wrong-answer-msg{
+  margin:10px 0 0;
+  font-weight:700;
+  font-size:15px;
+  color:#c9244b;
+  animation:popIn .25s ease;
+}
+@keyframes popIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+
+/* 6: Mystery Gifts Screen (3 Normal Gift Boxes + Shinchan GIF) */
+.gifts-stage{
+  width:min(760px,100%);
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:24px;
+  padding:16px 10px;
+}
+.gift-boxes-row{
+  display:flex;
+  justify-content:center;
+  align-items:flex-end;
+  gap:38px;
+  flex-wrap:wrap;
+  width:100%;
+}
+.normal-gift-box{
+  position:relative;
+  background:none;
+  border:0;
+  padding:10px 8px 6px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  transition:transform .25s ease;
+}
+.normal-gift-box:hover{transform:translateY(-8px) rotate(-2deg)}
+.normal-gift-box:active{transform:scale(.96)}
+.gift-lid{
+  position:relative;
+  width:116px;
+  height:28px;
+  background:linear-gradient(180deg,#e73257,#bd1739);
+  border-radius:8px;
+  box-shadow:0 5px 12px #8a102a40;
+  z-index:2;
+  transition:transform .25s ease;
+}
+.normal-gift-box:hover .gift-lid{transform:translateY(-4px) rotate(-3deg)}
+.gift-lid-ribbon{
+  position:absolute;
+  top:0;bottom:0;left:50%;
+  transform:translateX(-50%);
+  width:20px;
+  background:linear-gradient(180deg,#fff3f6,#ffd4df);
+}
+.gift-bow{
+  position:absolute;
+  top:-18px;
+  left:50%;
+  transform:translateX(-50%);
+  width:58px;
+  height:22px;
+  display:flex;
+  justify-content:center;
+  gap:2px;
+}
+.gift-bow span{
+  width:26px;
+  height:20px;
+  border:4px solid #fff7f9;
+  border-radius:50% 50% 10% 50%;
+  background:#ff9eb7;
+  box-shadow:0 2px 8px #b51a3c44;
+}
+.gift-bow span:last-child{
+  border-radius:50% 50% 50% 10%;
+}
+.gift-body{
+  position:relative;
+  width:104px;
+  height:86px;
+  margin-top:-2px;
+  background:linear-gradient(145deg,#dc254b,#9f1230);
+  border-radius:4px 4px 12px 12px;
+  box-shadow:0 12px 24px #7d112b38;
+  overflow:hidden;
+}
+.gift-ribbon-v{
+  position:absolute;
+  top:0;bottom:0;left:50%;
+  transform:translateX(-50%);
+  width:20px;
+  background:linear-gradient(180deg,#fff7f9,#ffd4df);
+}
+.gift-ribbon-h{
+  position:absolute;
+  left:0;right:0;top:50%;
+  transform:translateY(-50%);
+  height:16px;
+  background:linear-gradient(90deg,#ffe0e8,#fff7f9,#ffe0e8);
+}
+.gift-label{
+  margin-top:10px;
+  font:700 13px 'Fredoka',sans-serif;
+  color:#8f1d3a;
+  letter-spacing:.4px;
+}
+.gift-check{
+  display:none;
+  position:absolute;
+  top:2px;
+  right:2px;
+  width:24px;
+  height:24px;
+  border-radius:50%;
+  background:#2fb67c;
+  color:#fff;
+  font-size:13px;
+  font-weight:700;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 3px 8px #0003;
+  z-index:4;
+}
+.normal-gift-box.opened .gift-check{display:flex}
+.normal-gift-box.opened .gift-body{filter:saturate(.85)}
+
+.shinchan-gif-frame{
+  position:relative;
+  width:min(280px,80vw);
+  height:168px;
+  background:linear-gradient(180deg,#fff9fb,#ffe8f0);
+  border:2.5px solid #f09bb4;
+  border-radius:22px;
+  box-shadow:0 10px 26px #c9587a24;
+  display:grid;
+  place-items:center;
+  padding:8px;
+}
+.shinchan-gif{
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+}
+.gif-sparkle{position:absolute;color:#e84b7a;font-size:16px}
+.gif-sparkle.s-left{top:10px;left:14px;color:#f4b942}
+.gif-sparkle.s-right{top:10px;right:14px}
+.mystery-title{
+  font:700 clamp(22px,3.6vw,32px) 'Fredoka',sans-serif;
+  color:#7c1c36;
+  line-height:1.25;
+  margin:0;
+}
+.gifts-progress-note{
+  margin:-12px 0 0;
+  font-size:13px;
+  color:#a2536c;
+  font-weight:600;
+}
+
+/* 7: Gift #1 — Purple Birthday Letter with Sunflower Himawari */
+.gift1-screen{
+  background:radial-gradient(circle at 25% 20%,#a68cc0,#7f659c 80%);
+  align-items:center;
+  justify-content:center;
+  padding:36px 30px;
+  color:#fff;
+}
+.gift1-stars .star{position:absolute;color:#ffffff55;font-size:18px;pointer-events:none}
+.st1{top:12%;left:14%}.st2{top:16%;right:18%}.st3{bottom:18%;left:44%}.st4{bottom:12%;right:10%;font-size:26px}
+.gift1-layout{
+  position:relative;
+  z-index:2;
+  width:min(940px,100%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:44px;
+}
+.gingham-frame-wrap{flex:0 0 auto}
+.gingham-frame{
+  position:relative;
+  width:min(315px,76vw);
+  aspect-ratio:1;
+  padding:16px;
+  border-radius:10px;
+  transform:rotate(-3.5deg);
+  box-shadow:0 16px 36px #2d184455;
+  background-color:#ffffff;
+  background-image:
+    linear-gradient(90deg, rgba(169,144,205,.55) 50%, transparent 50%),
+    linear-gradient(rgba(169,144,205,.55) 50%, transparent 50%);
+  background-size:18px 18px;
+}
+.himawari-photo{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 55%;
+  display:block;
+  border-radius:4px;
+}
+.purple-bow{
+  position:absolute;
+  left:-10px;
+  bottom:-10px;
+  font-size:38px;
+  filter:hue-rotate(255deg) saturate(1.4) drop-shadow(0 4px 6px #2b134266);
+  transform:rotate(-10deg);
+}
+.gift1-text-col{
+  flex:1;
+  text-align:center;
+  font-family:'Courier Prime','Courier New',monospace;
+  max-width:500px;
+}
+.gift1-heading{
+  font:700 clamp(22px,3vw,30px) 'Courier Prime','Courier New',monospace;
+  line-height:1.35;
+  margin:0 0 22px;
+  color:#fff;
+  text-shadow:0 2px 10px #3c225466;
+  min-height:1.4em;
+}
+.gift1-typed-body{
+  font-size:15px;
+  line-height:1.85;
+  color:#f9f4ff;
+  text-shadow:0 1px 6px #3c225455;
+  min-height:220px;
+  white-space:pre-line;
+}
+.typing-cursor{
+  display:inline-block;
+  width:2px;
+  height:1.05em;
+  background:#fff;
+  margin-left:3px;
+  vertical-align:text-bottom;
+  animation:blink .75s step-end infinite;
+}
+@keyframes blink{50%{opacity:0}}
+.gift1-actions{
+  margin-top:26px;
+  display:flex;
+  justify-content:center;
+}
+.back-gifts-btn{
+  background:#fff;
+  color:#6c4f8a;
+  box-shadow:0 5px 0 #d3c1e3;
+}
+
+/* 8: Gift #2 — Make a Wish Cake Card */
+.cake-screen{
+  background:repeating-linear-gradient(135deg,#fff5f8 0 18px,#ffe4ec 18px 34px);
+}
+.wish-confetti-layer{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:1;
+}
+.confetti-piece{
+  position:absolute;
+  width:10px;
+  height:10px;
+  border-radius:3px;
+  animation:confettiFall 2.6s ease-out forwards;
+}
+@keyframes confettiFall{
+  0%{transform:translateY(-20px) rotate(0deg);opacity:1}
+  100%{transform:translateY(520px) rotate(540deg);opacity:0}
+}
+.wish-card{
+  position:relative;
+  z-index:2;
+  width:min(720px,100%);
+  min-height:470px;
+  background:#fffdfd;
+  border:3px solid #c92038;
+  border-radius:20px;
+  padding:28px 36px 26px;
+  text-align:center;
+  box-shadow:0 16px 40px #9e213e26;
+  overflow:hidden;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:space-between;
+}
+.wish-close-btn{
+  position:absolute;
+  top:12px;
+  right:14px;
+  z-index:6;
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  border:2px solid #c92038;
+  background:#fff;
+  color:#c92038;
+  font-size:20px;
+  line-height:1;
+  font-weight:700;
+  display:grid;
+  place-items:center;
+}
+.wish-checkered-right{
+  position:absolute;
+  top:0;right:0;bottom:0;
+  width:22px;
+  background-image:conic-gradient(#d15568 90deg,#fff 90deg 180deg,#d15568 180deg 270deg,#fff 270deg);
+  background-size:14px 14px;
+  opacity:.85;
+  pointer-events:none;
+}
+.wish-checkered-bottom{
+  position:absolute;
+  right:0;bottom:0;
+  width:170px;height:18px;
+  background-image:conic-gradient(#d15568 90deg,#fff 90deg 180deg,#d15568 180deg 270deg,#fff 270deg);
+  background-size:14px 14px;
+  opacity:.85;
+  pointer-events:none;
+}
+.wish-title{
+  font:700 clamp(30px,5vw,44px) 'Fredoka',sans-serif;
+  color:#8f0f24;
+  letter-spacing:2px;
+  margin:4px 0 0;
+}
+.click-screen-hint{
+  margin:4px 0 8px;
+  font-size:13px;
+  font-weight:700;
+  color:#b6455d;
+  letter-spacing:.6px;
+  animation:pulseHint 1.5s ease-in-out infinite;
+}
+@keyframes pulseHint{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.04)}}
+
+.big-cake-scene{
+  position:relative;
+  width:min(330px,82vw);
+  margin:14px auto 6px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.seven-candles{
+  display:flex;
+  justify-content:center;
+  gap:14px;
+  margin-bottom:-18px;
+  z-index:3;
+}
+.candle{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.candle .stick{
+  width:9px;
+  height:34px;
+  background:linear-gradient(180deg,#b5182d,#7c0d1c);
+  border-radius:3px 3px 1px 1px;
+}
+.candle .flame{
+  width:11px;
+  height:18px;
+  margin-bottom:2px;
+  border-radius:50% 50% 50% 50% / 65% 65% 35% 35%;
+  background:radial-gradient(circle at 50% 70%,#fff7c2 0%,#ffb72b 55%,#ff6b00 100%);
+  box-shadow:0 0 14px #ffbe3b,0 0 24px #ff9e1b88;
+  animation:flicker .55s infinite alternate;
+  transition:opacity .35s ease,transform .35s ease;
+}
+.candle:nth-child(even) .flame{animation-delay:.22s}
+.candle .smoke{
+  position:absolute;
+  top:-14px;
+  width:8px;
+  height:14px;
+  border-radius:50%;
+  background:rgba(160,150,165,.45);
+  opacity:0;
+  pointer-events:none;
+}
+.big-cake-scene.blown .candle .flame{
+  opacity:0;
+  transform:scale(.2) translateY(-8px);
+}
+.big-cake-scene.blown .candle .smoke{
+  animation:smokeRise 1.1s ease-out forwards;
+}
+@keyframes smokeRise{
+  0%{opacity:.75;transform:translateY(0) scale(.6)}
+  100%{opacity:0;transform:translateY(-28px) scale(1.7)}
+}
+@keyframes flicker{to{transform:rotate(-5deg) scale(.86);opacity:.85}}
+.two-tier-cake{
+  width:100%;
+  height:auto;
+  display:block;
+}
+.balloon-buddy{
+  position:absolute;
+  right:32px;
+  bottom:22px;
+  width:78px;
+  pointer-events:none;
+}
+.big-hbd-banner{
+  margin:6px 0 8px;
+  padding:14px 22px;
+  border-radius:18px;
+  background:linear-gradient(135deg,#fff0f5,#ffe1ec);
+  border:2px solid #e6426d;
+  box-shadow:0 10px 26px #c9203828;
+  animation:hbdPop .5s cubic-bezier(.2,1.3,.4,1) both;
+}
+@keyframes hbdPop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+.big-hbd-text{
+  font:700 clamp(26px,5vw,42px) 'Fredoka',sans-serif;
+  color:#c92038;
+  letter-spacing:1px;
+}
+.big-hbd-sub{
+  margin:4px 0 0;
+  font:20px 'Patrick Hand',cursive;
+  color:#8f2546;
+}
+.wish-footer{
+  margin-top:8px;
+  z-index:4;
+}
+
+/* 9: Gift #3 — Open When You Need a Smile */
+.final-letter-screen{background:radial-gradient(circle at 20% 20%,#b69bca,#79628e);align-items:center;justify-content:center;gap:35px;padding:35px;color:white}
+.shinchan-side{width:30%;text-align:center}
+.character-frame-small{width:min(225px,100%);border-color:#e7cde9;background:#f7e5ee}
+.flowers-img{object-fit:cover}
+.shinchan-side .handwritten{color:#fff}
+.letter-decoration{position:absolute;top:18px;right:30px;font-size:25px;color:#f7d8ec}
+.final-letter{max-width:520px;background:#fffaf5;color:#624b67;border-radius:20px;padding:34px 36px;box-shadow:0 12px 30px #38264c30}
+.final-letter h2{font:700 clamp(26px,4vw,36px) 'Playfair Display';color:#a34e83;line-height:1.15}
+.final-letter p:not(.eyebrow):not(.signature){font-size:13.5px;line-height:1.8}
+.final-letter .signature{line-height:1.5}
+.gift3-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.restart-link{display:block;margin:16px 0 0;border:0;background:none;color:#9278aa;text-decoration:underline;font-size:12px;padding:0}
+
+/* Responsive (Android Phones & Tablets) */
+@media(max-width:760px){
+  body{padding:0;background:#fff}
+  .site-shell{border-radius:0;min-height:100dvh}
+  .screen{min-height:calc(100dvh - 51px)}
+  .password-screen{padding:22px 14px;gap:12px}
+  .password-art,.password-panel{width:50%}
+  .character-frame{border-width:6px;border-radius:16px}
+  .password-panel h2{font-size:24px}
+  .keypad{grid-template-columns:repeat(3,43px);gap:7px}
+  .keypad button{width:43px;height:40px}
+  .unlock-button{padding:11px 12px;font-size:10px}
+  .letter-card,.question-card{padding:30px 18px}
+  .stamp{width:48px;height:48px;font-size:8px;right:12px;top:12px}
+  .theatre .curtain{width:13%}
+  .stage-content{padding:18px}
+  .theatre h1{font-size:36px}
+  .browser-title{font-size:10px}
+  .sound-toggle span{display:none}
+  .gift-boxes-row{gap:20px}
+  .gift-lid{width:92px;height:22px}
+  .gift-body{width:82px;height:68px}
+  .gift-bow{top:-15px;width:46px}
+  .gift-bow span{width:20px;height:16px;border-width:3px}
+  .gift1-screen{padding:24px 16px}
+  .gift1-layout{flex-direction:column;gap:24px}
+  .gingham-frame{width:min(240px,68vw);padding:12px}
+  .gift1-typed-body{font-size:14px;min-height:190px}
+  .wish-card{padding:22px 18px 20px;min-height:430px}
+  .seven-candles{gap:9px}
+  .candle .stick{width:7px;height:26px}
+  .candle .flame{width:9px;height:14px}
+  .balloon-buddy{width:56px;right:24px;bottom:16px}
+  .final-letter-screen{flex-direction:column;gap:16px;padding:24px 18px}
+  .shinchan-side{width:100%}
+  .character-frame-small{width:155px}
+  .shinchan-side .handwritten{font-size:18px;margin:8px 0 0}
+  .final-letter{padding:24px 20px}
+}
+@media(max-width:390px){
+  .password-screen{gap:7px;padding:15px 8px}
+  .password-panel h2{font-size:21px}
+  .password-panel .eyebrow{font-size:8px}
+  .password-art .handwritten{font-size:17px}
+  .gift-boxes-row{gap:12px}
+  .gift-lid{width:80px;height:20px}
+  .gift-body{width:72px;height:60px}
+}
